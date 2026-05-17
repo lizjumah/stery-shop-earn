@@ -31,7 +31,7 @@ const BulkProductImport = () => {
 
   const downloadTemplate = () => {
     const template = `name,barcode,price,stock,category,subcategory
-Fresh Tomatoes,2123456789012,150,50,Food & Grocery,General
+Fresh Tomatoes,2123456789012,150,50,Groceries,General
 Canvas Shoes,3123456789012,1800,12,Shoes,General`;
 
     const element = document.createElement("a");

@@ -8,7 +8,7 @@
  */
 export const SHOP_CATEGORIES = [
   // ── Homepage priority (shown on /shop in this order) ─────────────────
-  { db: "Food & Grocery",         label: "Groceries",              emoji: "🥫", isHomepage: true  },
+  { db: "Groceries",              label: "Groceries",              emoji: "🥫", isHomepage: true  },
   { db: "Beverages",              label: "Beverages",              emoji: "🥤", isHomepage: true  },
   { db: "Household & Cleaning",   label: "Household",              emoji: "🧹", isHomepage: true  },
   { db: "Personal Care",          label: "Personal Care & Beauty", emoji: "🧴", isHomepage: true  },

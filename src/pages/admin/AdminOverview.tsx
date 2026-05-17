@@ -10,6 +10,7 @@ import {
   Truck,
   Upload,
   ImageIcon,
+  ScanLine,
 } from "lucide-react";
 import { useCustomer, getCustomerRole } from "@/contexts/CustomerContext";
 import { API_BASE, getAdminHeaders } from "@/lib/api/client";
@@ -75,6 +76,13 @@ const ALL_CARDS = [
     description: "Import products via CSV",
     path: "/admin/import",
     icon: Upload,
+    ownerOnly: true,
+  },
+  {
+    title: "Barcode Enrichment",
+    description: "Assign barcodes to products missing them",
+    path: "/admin/barcode-enrichment",
+    icon: ScanLine,
     ownerOnly: true,
   },
 ];

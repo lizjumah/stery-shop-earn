@@ -676,7 +676,7 @@ Body: { rows: Array<{ name, barcode?, price, cost_price?, stock? }> }
 // Mirror of subcategoryConfig keys in src/data/products.ts — must be kept in sync.
 const VALID_CATEGORIES = [
   "Groceries", "Baby Items",
-  "Beverages", "Food & Grocery", "Snacks & Confectionery", "Bakery",
+  "Beverages", "Snacks & Confectionery", "Bakery",
   "Household & Cleaning", "Personal Care", "Hair & Beauty",
   "Kitchen & Utensils", "Stationery & School", "Fashion & Accessories",
   "Shoes", "Electronics", "Wines & Spirits",

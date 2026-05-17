@@ -31,6 +31,7 @@ import POSStockUpload from "./pages/admin/POSStockUpload";
 import InventoryOverview from "./pages/admin/InventoryOverview";
 import MasterInventory from "./pages/admin/MasterInventory";
 import AuditTrail from "./pages/admin/AuditTrail";
+import BarcodeEnrichment from "./pages/admin/BarcodeEnrichment";
 import { AdminLayout } from "./components/AdminLayout";
 import Offers from "./pages/shop/Offers";
 import Rewards from "./pages/shop/Rewards";
@@ -160,6 +161,7 @@ const AppRoutes = () => {
           <Route path="/admin/inventory/upload" element={<DailyStockUpload />} />
           <Route path="/admin/pos-upload" element={<POSStockUpload />} />
           <Route path="/admin/audit" element={<AuditTrail />} />
+          <Route path="/admin/barcode-enrichment" element={<BarcodeEnrichment />} />
         </Route>
       </Route>
 

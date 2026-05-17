@@ -40,7 +40,6 @@ export const categories = [
   "All",
   // official Stery catalogue
   "Beverages",
-  "Food & Grocery",
   "Snacks & Confectionery",
   "Bakery",
   "Household & Cleaning",
@@ -63,11 +62,10 @@ export const categories = [
  */
 export const subcategoryConfig: Record<string, string[]> = {
   // ── legacy (kept for existing products — do not remove) ──────────────────
-  Groceries:    ["Dairy", "Eggs", "Flour & Grains", "Cooking Oils", "Sugar & Salt", "Tea & Coffee", "Spices & Seasonings"],
-  "Baby Items": ["Bedding", "Clothing", "Feeding", "Toys", "Baby Diapers", "Baby Skincare"],
+  Groceries:    ["Dairy", "Eggs", "Flour & Grains", "Cooking Oils", "Sugar & Salt", "Tea & Coffee", "Spices & Seasonings", "Breakfast Cereals", "Spreads & Margarine", "General Grocery"],
+  "Baby Items": ["Bedding", "Clothing", "Feeding", "Baby Food", "Toys", "Baby Diapers", "Baby Skincare"],
   // ── official Stery catalogue structure ───────────────────────────────────
   Beverages:                ["Soda", "Water", "Juice", "Energy Drinks", "Milk/Yoghurt", "Hot Beverages", "Ready to Drink Juices", "General"],
-  "Food & Grocery":         ["Sugar", "Flour", "Cooking Oil", "Spices", "Cereals", "General Grocery", "General"],
   "Snacks & Confectionery": ["Sweet snacks", "Salted snacks", "General"],
   Bakery:                   ["Bread", "Cakes", "Buns", "Birthday items", "General"],
   // Legacy Household subcategories (Cleaning, Cookware, Storage, Bedding) merged in so
@@ -99,7 +97,6 @@ export const categoryConfig: Record<string, { emoji: string; label: string; desc
   "Baby Items": { emoji: "👶", label: "Baby Items",        description: "Baby care and nursery" },
   // ── official Stery catalogue structure ───────────────────────────────────
   Beverages:                { emoji: "🥤", label: "Beverages",               description: "Drinks, juices and dairy" },
-  "Food & Grocery":         { emoji: "🛒", label: "Food & Grocery",          description: "Staples, cooking essentials and general grocery" },
   "Snacks & Confectionery": { emoji: "🍬", label: "Snacks & Confectionery",  description: "Sweet and salted snacks" },
   Bakery:                   { emoji: "🍞", label: "Bakery",                  description: "Freshly baked breads, cakes and buns" },
   "Household & Cleaning":   { emoji: "🧹", label: "Household & Cleaning",    description: "Detergents, cleaning and sanitary supplies" },
