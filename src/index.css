@@ -65,3 +65,10 @@
     --ring: 357 85% 43%;
   }
 }
+
+@layer components {
+  .lisa-marie-wordmark {
+    /* Clip the sign frame while preserving the full red wordmark. */
+    clip-path: inset(4.5% 0.6% 5% 0.6%);
+  }
+}

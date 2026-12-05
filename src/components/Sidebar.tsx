@@ -36,7 +36,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onToggle })
               <img
                 src={lisaMarieLogo}
                 alt="Lisa Marie Supermarket"
-                className="h-10 w-auto max-w-full object-contain object-left"
+                className="lisa-marie-wordmark h-10 w-auto max-w-full object-contain object-left"
               />
             </Link>
             <button
@@ -56,7 +56,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onToggle })
               <img
                 src={lisaMarieLogo}
                 alt="Lisa Marie Supermarket"
-                className="h-8 w-auto object-contain"
+                className="lisa-marie-wordmark h-8 w-auto object-contain"
               />
             </Link>
             <button

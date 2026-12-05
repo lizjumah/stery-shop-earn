@@ -163,7 +163,7 @@ const HomeDashboard = () => {
 
           {/* Logo — hidden on desktop (sidebar already shows it) */}
           <Link to="/shop" className="shrink-0 flex items-center lg:hidden">
-            <img src={lisaMarieLogo} alt="Lisa Marie Supermarket" className="h-11 w-auto object-contain" />
+            <img src={lisaMarieLogo} alt="Lisa Marie Supermarket" className="lisa-marie-wordmark h-11 w-auto object-contain" />
           </Link>
 
           {/* Search tap-target */}
