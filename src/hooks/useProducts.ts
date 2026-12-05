@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { products as staticProducts, type Product } from "@/data/products";
+import { type Product } from "@/data/products";
 
-/** Fetch products from Supabase, falling back to the static catalog if the table is not yet populated. */
+/** Fetch the live Lisa Marie catalogue. */
 export function useProducts() {
   return useQuery<Product[]>({
     queryKey: ["products"],
@@ -13,10 +13,7 @@ export function useProducts() {
         .eq("visibility", "visible")
         .order("name");
 
-      if (error || !data || data.length === 0) {
-        // Table not yet migrated or empty — use static catalog
-        return staticProducts;
-      }
+      if (error) throw error;
 
       // Map Supabase column names → Product interface
       return data.map((row) => ({
@@ -47,11 +44,7 @@ export function useProducts() {
 /** Fetch a single product by id */
 export function useProduct(id: string | undefined) {
   const { data: all, isLoading, isFetching, ...rest } = useProducts();
-  // Search live (Supabase) products first; fall back to static catalog for old
-  // bookmarked URLs or any ID mismatch between list and detail page cache states.
-  const product = id
-    ? ((all ?? []).find((p) => p.id === id) ?? staticProducts.find((p) => p.id === id))
-    : undefined;
+  const product = all?.find((item) => item.id === id);
   // Treat as loading if the query is still in flight AND we have no product yet.
   const effectivelyLoading = (isLoading || (isFetching && !product));
   return { product, isLoading: effectivelyLoading, isFetching, ...rest };

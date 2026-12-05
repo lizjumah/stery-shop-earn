@@ -21,7 +21,7 @@ const { data: allProducts = [] } = useProducts();
   const isNewReseller = !commissionsLoading && commissions.length === 0;
 
   const FAQS = [
-    { q: "Is joining free?", a: "Yes, completely free. Any Stery customer can start earning by sharing products right away." },
+    { q: "Is joining free?", a: "Yes, completely free. Any Lisa Marie customer can start earning by sharing products right away." },
     { q: "When do I get paid?", a: "Commissions are confirmed once the customer's order is delivered. You can withdraw to M-Pesa any time you have KSh 500 or more available." },
     { q: "How much can I earn?", a: "It depends on how actively you share. Resellers who share regularly earn between KSh 2,000 and KSh 15,000 per month. Top resellers earn more." },
     { q: "How do I share a product?", a: "Tap 'Browse Products', pick any product, then tap the WhatsApp or Copy button. Your referral code is automatically included in the link." },
@@ -85,7 +85,7 @@ const { data: allProducts = [] } = useProducts();
         </div>
         {/* Trust line */}
         <p className="text-white/60 text-xs text-center mt-3">
-          💼 Join 200+ resellers earning daily with Stery
+          💼 Join the Lisa Marie reseller programme
         </p>
       </div>
 
@@ -137,7 +137,7 @@ const { data: allProducts = [] } = useProducts();
             <Button
               onClick={() => {
                 const name = customer?.name || "my";
-                const text = `Hi! Welcome to ${name}'s shop on Stery. I've selected products I'm recommending. Shop here: ${referralLink}`;
+                const text = `Hi! Welcome to ${name}'s shop on Lisa Marie. I've selected products I'm recommending. Shop here: ${referralLink}`;
                 if (navigator.share) {
                   navigator.share({ text, url: referralLink }).catch(() => {});
                 } else {
@@ -198,7 +198,7 @@ const { data: allProducts = [] } = useProducts();
             const isBestSeller = (product.commission || 0) >= 100;
             const isHighDemand = (product.commission || 0) >= 60 && !isBestSeller;
             const productUrl = `${window.location.origin}/shop/product/${product.id}?ref=${referralCode}`;
-            const shareMsg = `Great deal at Stery!\n${product.name} now KSh ${product.price}.\nOrder through my link and enjoy this offer.\n${productUrl}`;
+            const shareMsg = `Great deal at Lisa Marie!\n${product.name} now KSh ${product.price}.\nOrder through my link and enjoy this offer.\n${productUrl}`;
 
             const shareProduct = (channel: string) => {
               const encoded = encodeURIComponent(shareMsg);

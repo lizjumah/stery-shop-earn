@@ -10,7 +10,7 @@ export const TopBar = () => {
             <ShoppingCart className="w-5 h-5 text-white" />
           </div>
           <div className="hidden sm:block">
-            <h1 className="text-xl font-black text-foreground">Stery</h1>
+            <h1 className="text-xl font-black text-foreground">Lisa Marie</h1>
             <p className="text-[10px] text-muted-foreground font-medium">Your Variety Store</p>
           </div>
         </div>

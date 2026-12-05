@@ -1,12 +1,12 @@
 import { Home, Package, DollarSign, Gift, User, Menu } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import steryLogo from "@/assets/stery-logo.png.png";
+import lisaMarieLogo from "@/assets/lisa-marie-logo.png";
 
 const navItems = [
   { icon: Home,    label: "Home",    path: "/shop" },
   { icon: Package, label: "Orders",  path: "/shop/orders" },
-  { icon: DollarSign, label: "Earn with Stery", path: "/earn" },
+  { icon: DollarSign, label: "Earn with Lisa Marie", path: "/earn" },
   { icon: Gift,    label: "Rewards", path: "/shop/rewards" },
   { icon: User,    label: "Account", path: "/profile" },
 ];
@@ -34,8 +34,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onToggle })
           <div className="flex items-center justify-between px-4 py-3">
             <Link to="/shop" className="flex-1 min-w-0">
               <img
-                src={steryLogo}
-                alt="Stery Supermarket"
+                src={lisaMarieLogo}
+                alt="Lisa Marie Supermarket"
                 className="h-10 w-auto max-w-full object-contain object-left"
               />
             </Link>
@@ -52,10 +52,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onToggle })
         {/* Collapsed: icon + toggle stacked */}
         {collapsed && (
           <div className="flex flex-col items-center gap-2 py-3">
-            <Link to="/shop" aria-label="Stery Supermarket home">
+            <Link to="/shop" aria-label="Lisa Marie Supermarket home">
               <img
-                src={steryLogo}
-                alt="Stery Supermarket"
+                src={lisaMarieLogo}
+                alt="Lisa Marie Supermarket"
                 className="h-8 w-auto object-contain"
               />
             </Link>

@@ -1,12 +1,11 @@
+import { STORE } from "@/lib/store";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { MessageCircle, Phone, X, HelpCircle } from "lucide-react";
 
-const WHATSAPP = "254794560657";
-const CALL = "+254794560657";
 
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Stery, I need help with my order.")}`;
-const CALL_URL = `tel:${CALL}`;
+const WHATSAPP_URL = `${STORE.whatsapp}?text=${encodeURIComponent("Hi Lisa Marie, I need help with my order.")}`;
+const CALL_URL = `tel:${STORE.phone}`;
 
 export const FloatingHelpButton = () => {
   const location = useLocation();
@@ -14,6 +13,8 @@ export const FloatingHelpButton = () => {
 
   // Hide on all admin pages
   if (location.pathname.startsWith("/admin")) return null;
+
+  if (!STORE.phone) return null;
 
   return (
     <div className="fixed bottom-24 left-4 z-50 flex flex-col items-start gap-2">
@@ -25,7 +26,7 @@ export const FloatingHelpButton = () => {
             className="flex items-center gap-2 bg-card border border-border rounded-full px-4 py-2.5 shadow-lg text-sm font-medium text-foreground hover:bg-secondary transition-colors"
           >
             <Phone className="w-4 h-4 text-primary shrink-0" />
-            Call Stery
+            Call Lisa Marie
           </a>
           <a
             href={WHATSAPP_URL}
@@ -35,7 +36,7 @@ export const FloatingHelpButton = () => {
             className="flex items-center gap-2 bg-card border border-border rounded-full px-4 py-2.5 shadow-lg text-sm font-medium text-foreground hover:bg-secondary transition-colors"
           >
             <MessageCircle className="w-4 h-4 text-green-600 shrink-0" />
-            WhatsApp Stery
+            WhatsApp Lisa Marie
           </a>
         </div>
       )}

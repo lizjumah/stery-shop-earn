@@ -20,7 +20,7 @@ export interface Product {
 }
 
 export const products: Product[] = [
-  { id: "1",  name: "Stery Bread",        price: 60,  image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400", category: "Bakery",      subcategory: "Breads",           description: "Fresh baked bread from Stery Bakery. Soft, fluffy and delicious.",          commission: 10,  loyaltyPoints: 4,  inStock: true },
+  { id: "1",  name: "White Bread",        price: 60,  image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400", category: "Bakery",      subcategory: "Breads",           description: "Fresh baked bread from the bakery. Soft, fluffy and delicious.",          commission: 10,  loyaltyPoints: 4,  inStock: true },
   { id: "2",  name: "Fresh Milk 500ml",   price: 75,  image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400", category: "Groceries",   subcategory: "Dairy",            description: "Fresh pasteurized milk from local farms. Rich in calcium and vitamins.",     commission: 8,   loyaltyPoints: 5,  inStock: true },
   { id: "3",  name: "Sugar 1kg",          price: 180, originalPrice: 200, image: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=400", category: "Groceries",   subcategory: "Sugar & Salt",     description: "White refined sugar for tea and baking.",                                   commission: 12,  loyaltyPoints: 12, inStock: true, isOffer: true },
   { id: "4",  name: "Cooking Oil 1L",     price: 350, originalPrice: 400, image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400", category: "Groceries",   subcategory: "Cooking Oils",     description: "Pure vegetable cooking oil. Ideal for frying and cooking.",                 commission: 40,  loyaltyPoints: 20, inStock: true, isOffer: true },
@@ -38,7 +38,7 @@ export const products: Product[] = [
 
 export const categories = [
   "All",
-  // official Stery catalogue
+  // official Lisa Marie catalogue
   "Beverages",
   "Snacks & Confectionery",
   "Bakery",
@@ -64,7 +64,7 @@ export const subcategoryConfig: Record<string, string[]> = {
   // ── legacy (kept for existing products — do not remove) ──────────────────
   Groceries:    ["Dairy", "Eggs", "Flour & Grains", "Cooking Oils", "Sugar & Salt", "Tea & Coffee", "Spices & Seasonings", "Breakfast Cereals", "Spreads & Margarine", "General Grocery"],
   "Baby Items": ["Bedding", "Clothing", "Feeding", "Baby Food", "Toys", "Baby Diapers", "Baby Skincare"],
-  // ── official Stery catalogue structure ───────────────────────────────────
+  // ── official Lisa Marie catalogue structure ───────────────────────────────────
   Beverages:                ["Soda", "Water", "Juice", "Energy Drinks", "Milk/Yoghurt", "Hot Beverages", "Ready to Drink Juices", "General"],
   "Snacks & Confectionery": ["Sweet snacks", "Salted snacks", "General"],
   Bakery:                   ["Bread", "Cakes", "Buns", "Birthday items", "General"],
@@ -95,7 +95,7 @@ export const categoryConfig: Record<string, { emoji: string; label: string; desc
   // ── legacy (kept for existing products — do not remove) ──────────────────
   Groceries:    { emoji: "🛒", label: "Groceries",         description: "Fresh food and daily staples" },
   "Baby Items": { emoji: "👶", label: "Baby Items",        description: "Baby care and nursery" },
-  // ── official Stery catalogue structure ───────────────────────────────────
+  // ── official Lisa Marie catalogue structure ───────────────────────────────────
   Beverages:                { emoji: "🥤", label: "Beverages",               description: "Drinks, juices and dairy" },
   "Snacks & Confectionery": { emoji: "🍬", label: "Snacks & Confectionery",  description: "Sweet and salted snacks" },
   Bakery:                   { emoji: "🍞", label: "Bakery",                  description: "Freshly baked breads, cakes and buns" },

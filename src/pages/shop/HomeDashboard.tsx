@@ -1,3 +1,4 @@
+import { STORE } from "@/lib/store";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { usePWAInstall } from "@/hooks/usePWAInstall";
 import { useApp } from "@/contexts/AppContext";
@@ -13,14 +14,12 @@ import {
   Search, ShoppingCart, Star, Gift, ChevronRight, ChevronDown,
   Phone, RefreshCw, UserCircle, TrendingUp, MessageCircle, LayoutGrid, PackagePlus,
 } from "lucide-react";
-import steryLogo from "@/assets/stery-logo.png.png";
+import lisaMarieLogo from "@/assets/lisa-marie-logo.png";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 /** Business contact — update here when number changes */
-const STERY_PHONE = "0794560657";
-const STERY_PHONE_DISPLAY = "0794560657";
 
 const NEXT_REWARD_AT = 100;
 
@@ -122,13 +121,15 @@ const HomeDashboard = () => {
 
         {/* Utility row — secondary actions */}
         <div className="flex items-center justify-between px-4 py-1 bg-muted/40 border-b border-border/40">
-          <a
-            href={`tel:${STERY_PHONE}`}
-            className="flex items-center gap-1 text-[10px] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
-          >
-            <Phone className="w-2.5 h-2.5" />
-            <span>{STERY_PHONE_DISPLAY}</span>
-          </a>
+          {STORE.phone && (
+            <a
+              href={`tel:${STORE.phone}`}
+              className="flex items-center gap-1 text-[10px] text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+            >
+              <Phone className="w-2.5 h-2.5" />
+              <span>{STORE.phone}</span>
+            </a>
+          )}
           <div className="flex items-center gap-4">
             <button
               onClick={() => navigate("/shop/orders")}
@@ -162,7 +163,7 @@ const HomeDashboard = () => {
 
           {/* Logo — hidden on desktop (sidebar already shows it) */}
           <Link to="/shop" className="shrink-0 flex items-center lg:hidden">
-            <img src={steryLogo} alt="Stery Supermarket" className="h-11 w-auto object-contain" />
+            <img src={lisaMarieLogo} alt="Lisa Marie Supermarket" className="h-11 w-auto object-contain" />
           </Link>
 
           {/* Search tap-target */}
@@ -340,9 +341,9 @@ const HomeDashboard = () => {
       {/* ── Store identity band ── */}
       <div className="px-4 py-3 border-b border-border/60">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-foreground text-sm">Stery Supermarket</span>
+          <span className="font-semibold text-foreground text-sm">Lisa Marie Supermarket</span>
           <span className="text-muted-foreground/50 text-xs">·</span>
-          <span className="text-muted-foreground text-xs">Bungoma</span>
+          <span className="text-muted-foreground text-xs">Pipeline, Nairobi</span>
         </div>
         <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
           {firstName
@@ -355,7 +356,7 @@ const HomeDashboard = () => {
       {/* ── iOS install card ── */}
       {showIPhoneCard && (
         <div className="mx-4 mt-3 mb-1 px-4 py-3 bg-orange-50 border border-orange-200 rounded-xl">
-          <p className="text-sm font-semibold text-orange-900 mb-0.5">Get Stery on your phone 📱</p>
+          <p className="text-sm font-semibold text-orange-900 mb-0.5">Get Lisa Marie on your phone 📱</p>
           <p className="text-xs text-orange-800 leading-relaxed">
             Open this in Safari, tap the <span className="font-semibold">Share</span> button, then choose{" "}
             <span className="font-semibold">Add to Home Screen</span>.
@@ -425,14 +426,14 @@ const HomeDashboard = () => {
         seeAllPath="/shop/browse"
       />
 
-      {/* ── Earn with Stery banner ── */}
+      {/* ── Earn with Lisa Marie banner ── */}
       <div className="mx-4 mb-8">
         <div className="gradient-earn rounded-2xl p-5 flex items-center gap-4 card-elevated">
           <div className="bg-white/20 rounded-full p-3 shrink-0">
             <TrendingUp className="w-6 h-6 text-white" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-white font-bold text-base leading-tight">Earn with Stery</p>
+            <p className="text-white font-bold text-base leading-tight">Earn with Lisa Marie</p>
             <p className="text-white/80 text-xs mt-0.5 leading-snug">
               Share products &amp; earn commission on every sale
             </p>
@@ -460,7 +461,7 @@ const HomeDashboard = () => {
       />
 
       <ProductShelf
-        title="✨ More from Stery"
+        title="✨ More from Lisa Marie"
         products={specialtyProducts}
         seeAllPath="/shop/categories"
       />
@@ -483,30 +484,32 @@ const HomeDashboard = () => {
       )}
 
       {/* ── Contact / support block ── */}
-      <div className="mx-4 mb-6 bg-card rounded-xl p-4 border border-border/60 card-elevated">
-        <p className="text-xs font-semibold text-foreground mb-2.5">Need help? We're here for you</p>
-        <div className="flex gap-2">
-          <a href={`tel:${STERY_PHONE}`} className="flex-1">
-            <button className="w-full flex items-center justify-center gap-1.5 bg-secondary hover:bg-secondary/80 rounded-lg py-2.5 text-xs font-medium text-foreground transition-colors">
-              <Phone className="w-3.5 h-3.5" /> Call Stery
-            </button>
-          </a>
-          <a
-            href={`https://wa.me/${STERY_PHONE.replace("+", "")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1"
-          >
-            <button className="w-full flex items-center justify-center gap-1.5 bg-green-50 hover:bg-green-100 text-green-700 rounded-lg py-2.5 text-xs font-medium transition-colors">
-              <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-            </button>
-          </a>
+      {STORE.phone && (
+        <div className="mx-4 mb-6 bg-card rounded-xl p-4 border border-border/60 card-elevated">
+          <p className="text-xs font-semibold text-foreground mb-2.5">Need help? We're here for you</p>
+          <div className="flex gap-2">
+            <a href={`tel:${STORE.phone}`} className="flex-1">
+              <button className="w-full flex items-center justify-center gap-1.5 bg-secondary hover:bg-secondary/80 rounded-lg py-2.5 text-xs font-medium text-foreground transition-colors">
+                <Phone className="w-3.5 h-3.5" /> Call Lisa Marie
+              </button>
+            </a>
+            <a
+              href={STORE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1"
+            >
+              <button className="w-full flex items-center justify-center gap-1.5 bg-green-50 hover:bg-green-100 text-green-700 rounded-lg py-2.5 text-xs font-medium transition-colors">
+                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
+              </button>
+            </a>
+          </div>
+          <p className="text-[10px] text-muted-foreground mt-2 text-center">
+            Order online and collect at the Pipeline shop
+          </p>
         </div>
-        <p className="text-[10px] text-muted-foreground mt-2 text-center">
-          Order online · Pay on pickup · M-Pesa accepted
-        </p>
-      </div>
 
+      )}
       {/* ── Rewards strip ── */}
       <div className="mx-4 mb-8 bg-card rounded-xl p-4 border border-primary/15 card-elevated">
         <div className="flex items-center justify-between mb-2">
