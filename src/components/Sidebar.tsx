@@ -1,7 +1,7 @@
 import { Home, Package, DollarSign, Gift, User, Menu } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import lisaMarieLogo from "@/assets/lisa-marie-logo.png";
+import lisaMarieLogo from "@/assets/lisa-marie-wordmark.webp";
 
 const navItems = [
   { icon: Home,    label: "Home",    path: "/shop" },

@@ -14,7 +14,7 @@ import {
   Search, ShoppingCart, Star, Gift, ChevronRight, ChevronDown,
   Phone, RefreshCw, UserCircle, TrendingUp, MessageCircle, LayoutGrid, PackagePlus,
 } from "lucide-react";
-import lisaMarieLogo from "@/assets/lisa-marie-logo.png";
+import lisaMarieLogo from "@/assets/lisa-marie-wordmark.webp";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
